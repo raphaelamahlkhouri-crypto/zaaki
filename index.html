@@ -751,6 +751,8 @@ html:not(.desk) #phone{display:contents}
 .node.center.ringc .orb:has(.pot.media){border-radius:22%}
 .node.center.ringc .orb:has(.pot.media) .pot.media,.node.center.ringc .orb:has(.pot.media) video.fgv{border-radius:22%}
 
+.starthere{align-self:flex-start;width:max-content;display:inline-flex;align-items:center;gap:6px;margin:0 0 6px 6px;padding:5px 12px;border-radius:999px;background:var(--pom-soft);color:var(--pom-dark);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.chip.storyc{background:#7c5cff;border-color:#7c5cff;color:#fff;font-weight:800;box-shadow:0 6px 16px rgba(124,92,255,.3)}
 .hero{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px 10px 10px;border-radius:22px;background:var(--grad);color:#fff;box-shadow:0 8px 22px rgba(255,77,109,.35);margin:2px 0 6px}
 .hero .hdish{width:62px;height:62px;border-radius:50%;object-fit:cover;background:#fff;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.7)}
 .hero .htxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
@@ -2023,7 +2025,7 @@ const VIEWS = {
     fly([cam.c[0],22],1,1100);
     for(const reg in REG){const n=Object.keys(HOME).filter(id=>CITIES[HOME[id][0]].region===reg).length;
       add('geo:reg:'+reg,{geo:REG[reg].ll,...bubble(n,reg,plural(n,'cook'),CONT[reg][0],()=>go('region',reg))})}
-    dock.innerHTML=`${heroCard('heroHuda')}<label class="search" for="q"><span aria-hidden="true">🔍</span><input id="q" type="search" autocomplete="off" placeholder="Search a dish, ingredient or city"></label>
+    dock.innerHTML=`<div class="starthere">Start here <span aria-hidden="true">↓</span></div>${heroCard('heroHuda')}<label class="search" for="q"><span aria-hidden="true">🔍</span><input id="q" type="search" autocomplete="off" placeholder="Search a dish, ingredient or city"></label>
       <div class="eyebrow">Open the cookbook</div><div class="scroller chapters" id="chapRow">${CHAPTERS.map(([k,e,t],i)=>{const n=recipesIn(k).length;return n?`<button class="chap" data-c="${k}" style="--bg:${PASTEL[i%PASTEL.length]}"><span class="ce" aria-hidden="true">${e}</span><span class="ct">${esc(t)}</span><span class="cn">${plural(n,'recipe')}</span></button>`:''}).join('')}</div>
       <div class="eyebrow" id="chipsLabel">Explore by ingredient</div><div class="scroller" id="chips"></div>
       <div class="eyebrow">Explore by diet</div><div class="scroller" id="dietChips">${DIETS.map(([k,e,l])=>`<button class="chip ${MYDIET.has(k)?'on':''}" data-d="${k}"><span class="e">${e}</span> ${esc(l)}</button>`).join('')}</div>
@@ -2113,7 +2115,7 @@ const VIEWS = {
       :`<div class="row"><button class="btn primary" id="cookBtn">${prepPlan(r).some(y=>!y.ks.every(k=>readyOf(r.id).has(k)))?'▶ Start prep':'🔥 Start cooking'}</button>${imp?`<button class="btn" id="rmBtn">Remove</button>`:`<button class="btn ${sv?'on':''}" id="saveBtn" aria-pressed="${sv}">${sv?'♥ Saved':'♡ Save'}</button><button class="btn langb" id="langTop" aria-label="Change the language">🌐 ${tr(r)?esc(LANGS[LANG][0]):'Language'}</button>`}</div>
       ${MYDIET.size?`<div class="dietbar on" hidden><button id="dietChange" class="dietnames">🥗 ${[...MYDIET].map(g=>esc(DIETNAME[g].slice(DIETNAME[g].indexOf(' ')+1))).join(' · ')}<span>Change</span></button><button id="swapsBtn" class="dietcount">${myStuck(r).length?'⚠ Not for your diet':(n=>n?'🔁 '+n+(n===1?' swap':' swaps')+(stepXCount(r)?' + steps':''):'✓ Fits')(mySwaps(r).length)}</button></div>`
         :''}
-      <div class="scroller chips-sm" id="rChips"><button class="chip shopc" id="shopBtn">🛒 Shopping list</button><button class="chip" id="storyBtn">📖 The story</button>${sib.list.length?`<button class="chip" id="cmpBtn">⚖️ ${sib.kind==='family'?plural(sib.list.length,'other version'):'Compare'}</button>`:''}<button class="chip" id="cardBtn">📸 Recipe card</button><button class="chip ${CALM?'on':''}" id="calmBtn" aria-pressed="${CALM}">Aa ${CALM?'Normal text':'Bigger text'}</button>${!imp&&r.chef!=='me'?`<button class="chip thx" id="thxBtn">💛 Thank ${esc(firstName(r.chef))}</button>`:''}<button class="chip" id="trBtn">🌐 ${tr(r)?esc(LANGS[LANG][0]):'Translate'}</button>${rootsOf(r).length&&HOME[r.chef]?'<button class="chip" id="jBtn">✈️ Its journey</button>':''}</div>`}
+      <div class="scroller chips-sm" id="rChips"><button class="chip shopc" id="shopBtn">🛒 Shopping list</button><button class="chip storyc" id="storyBtn">📖 The story</button>${sib.list.length?`<button class="chip" id="cmpBtn">⚖️ ${sib.kind==='family'?plural(sib.list.length,'other version'):'Compare'}</button>`:''}<button class="chip" id="cardBtn">📸 Recipe card</button><button class="chip ${CALM?'on':''}" id="calmBtn" aria-pressed="${CALM}">Aa ${CALM?'Normal text':'Bigger text'}</button>${!imp&&r.chef!=='me'?`<button class="chip thx" id="thxBtn">💛 Thank ${esc(firstName(r.chef))}</button>`:''}<button class="chip" id="trBtn">🌐 ${tr(r)?esc(LANGS[LANG][0]):'Translate'}</button>${rootsOf(r).length&&HOME[r.chef]?'<button class="chip" id="jBtn">✈️ Its journey</button>':''}</div>`}
 `;
     if($('#chefLink'))$('#chefLink').onclick=()=>go('chef',r.chef);
     $('#srvM').onclick=()=>{setServ(r,servOf(r)-1);render()};$('#srvP').onclick=()=>{setServ(r,servOf(r)+1);render()};
