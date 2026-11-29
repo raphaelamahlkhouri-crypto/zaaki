@@ -37,6 +37,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pom)}
 .hero .step{display:inline-block;background:var(--pom);color:#fff;font-weight:800;font-size:20px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:7px 20px}
 .hero h2{margin:8px 0 4px;font-size:22px;font-weight:800;letter-spacing:-.01em}
 .hero p{margin:0 0 12px;color:var(--dim);font-size:15px;line-height:1.4}
+.hero .nocook{display:inline-block;margin:0 0 8px;background:var(--pom-soft);color:var(--pom-dark);font-weight:800;font-size:16px;border-radius:999px;padding:6px 14px}
 .hero .small{margin:8px 0 0;font-size:13px;color:var(--faint)}
 .openbig{display:block;padding:15px;border-radius:16px;background:var(--pom);color:#fff;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 10px 24px rgba(224,17,95,.25)}
 .openbig:active{background:var(--pom-dark)}
@@ -63,14 +64,15 @@ body.sent .done{display:block}
 <div class="logo">zaaki</div>
 <form id="f" novalidate>
 <h1>Help me build Zaaki</h1>
-<p class="lead">Two steps, about ten minutes: try the app, then answer a few questions. No right or wrong answers. Honest is better than nice.</p>
+<p class="lead">Two steps, about ten minutes: look through the app (no cooking!), then answer a few questions. No right or wrong answers. Honest is better than nice.</p>
 <p class="lead">Thank you! Raphael</p>
 
 <section class="hero">
 <img src="img/maqluba.webp?v=1" alt="Teta Huda's maqluba">
 <div class="step">Step 1</div>
 <h2>Try the app first</h2>
-<p>Sound on, then tap <b>Cook maqluba with Teta Huda</b>. You don't have to actually cook.</p>
+<p class="nocook">No cooking needed!</p>
+<p>Sound on, tap <b>Cook maqluba with Teta Huda</b> and just tap through the steps.</p>
 <a class="openbig" id="openApp" href="./" target="_blank" rel="noopener">Open the Zaaki app</a>
 <p class="small">It opens in a new tab. Then come back here for step 2.</p>
 </section>
