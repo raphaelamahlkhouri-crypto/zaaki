@@ -40,6 +40,8 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pom)}
 .hero .small{margin:12px 0 0;font-size:14px;color:var(--faint)}
 .openbig{display:block;padding:19px;border-radius:18px;background:var(--pom);color:#fff;font-weight:800;font-size:20px;text-decoration:none;box-shadow:0 10px 24px rgba(224,17,95,.25)}
 .openbig:active{background:var(--pom-dark)}
+.hero.two{margin:30px 0 4px;background:var(--pom-soft);border-color:var(--pom)}
+.hero.two p{margin:0}
 .skip{display:block;margin:6px auto 0;background:none;border:0;color:var(--dim);font:inherit;font-size:15px;font-weight:600;text-decoration:underline;padding:12px;cursor:pointer}
 .cook{background:var(--surface);border-color:var(--surface)}
 .check{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4;font-weight:600;cursor:pointer}
@@ -72,10 +74,11 @@ body.sent .done{display:block}
 <a class="openbig" id="openApp" href="./" target="_blank" rel="noopener">Open the Zaaki app</a>
 <p class="small">It opens in a new tab. When you're done, come back to this page.</p>
 </section>
-<button type="button" class="skip" id="skip">I've already tried it, show me the questions</button>
-
-<div id="qs" hidden>
-<p class="part">Step 2: Tell me what you think</p>
+<section class="hero two" id="qs">
+<div class="step">Step 2</div>
+<h2>Tell me what you think</h2>
+<p>This is the part that helps me most. 8 short questions, about 5 minutes. Then press <b>Send</b> at the bottom.</p>
+</section>
 
 <div class="q"><label class="t" for="name">Your first name</label><p class="hint">So I know who it's from.</p><input type="text" id="name" name="name" autocomplete="given-name"></div>
 
@@ -126,7 +129,6 @@ body.sent .done{display:block}
 <button class="send" type="submit" id="sendBtn">Send my answers to Raphael</button>
 <div id="backup" hidden><button class="ghost" type="button" id="wa" style="margin-bottom:10px">Send on WhatsApp instead</button><button class="ghost" type="button" id="copy">Copy my answers</button></div>
 <p class="note">Your answers go to Raphael by email. Nothing is saved on this page.</p>
-</div>
 </form>
 
 <div class="done"><div class="big">💗</div><h1>Thank you!</h1><p class="lead">Your answers are on their way to Raphael. You really helped.</p><button class="ghost" type="button" id="back" style="margin-top:18px">Go back to my answers</button></div>
@@ -137,9 +139,10 @@ const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/raphaelamahlkhouri@gmail.com'
 const WHATSAPP = '';
 
 const f=document.getElementById('f'), err=document.getElementById('err');
-function showQs(){const q=document.getElementById('qs');if(!q.hidden)return;q.hidden=false;document.getElementById('skip').hidden=true}
-document.getElementById('openApp').addEventListener('click',()=>setTimeout(showQs,300));
-document.getElementById('skip').addEventListener('click',()=>{showQs();document.getElementById('qs').scrollIntoView({behavior:'smooth'})});
+// after trying the app, coming back to this tab lands on step 2
+let wentToApp=false;
+document.getElementById('openApp').addEventListener('click',()=>{wentToApp=true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&wentToApp){wentToApp=false;setTimeout(()=>document.getElementById('qs').scrollIntoView({behavior:'smooth',block:'start'}),250)}});
 const val=n=>{const box=document.querySelector(`.chips[data-name="${n}"]`);return [...box.querySelectorAll('input:checked')].map(i=>i.value).join(', ')};
 const txt=id=>document.getElementById(id).value.trim();
 document.querySelectorAll('input[name=use]').forEach(r=>r.addEventListener('change',()=>{
