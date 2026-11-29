@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zaaki: 5 minutes of your thoughts</title>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/jakarta-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/jakarta-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/jakarta-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";src:url("fonts/jakarta-800.woff2") format("woff2");font-weight:800;font-display:swap}
+:root{--bg:#fffaf5;--ink:#1d1424;--dim:#6e5c74;--faint:#a796ab;--line:#ffe2d6;--pom:#ff2d78;--pom-dark:#e0115f;--pom-soft:#ffeef5;--surface:#fff1e8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:500;-webkit-text-size-adjust:100%}
+main{max-width:520px;margin:0 auto;padding:28px 18px 60px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.02em;color:var(--pom)}
+h1{font-size:24px;line-height:1.25;margin:10px 0 8px;font-weight:800;letter-spacing:-.01em}
+.lead{color:var(--dim);font-size:16px;line-height:1.5;margin:0 0 6px}
+.part{margin:30px 0 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--pom-dark)}
+.q{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 16px;margin:12px 0}
+.q.miss{border-color:var(--pom)}
+.q label.t{display:block;font-weight:700;font-size:17px;line-height:1.35;margin-bottom:4px}
+.hint{color:var(--faint);font-size:14px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;user-select:none}
+.chips input:checked+span{background:var(--pom);border-color:var(--pom);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--pom-dark);outline-offset:2px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;resize:vertical}
+textarea{min-height:84px}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--pom)}
+.sub{margin-top:14px}
+.sub .t2{font-weight:600;font-size:15px;margin:0 0 8px;color:var(--dim)}
+.open{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 4px;padding:16px;border-radius:18px;background:var(--pom-soft);border:1.5px solid var(--pom-mid,#ffbcd6);color:var(--pom-dark);font-weight:800;font-size:17px;text-decoration:none}
+.cook{background:var(--surface);border-color:var(--surface)}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4;font-weight:600;cursor:pointer}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--pom);margin:0}
+.send{display:block;width:100%;margin:26px 0 10px;padding:18px;border:0;border-radius:18px;background:var(--pom);color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.send:active{background:var(--pom-dark)}
+.ghost{display:block;width:100%;padding:14px;border-radius:16px;border:1.5px solid var(--line);background:#fff;color:var(--dim);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.note{color:var(--faint);font-size:13px;text-align:center;margin:12px 0 0;line-height:1.5}
+.err{color:var(--pom-dark);font-weight:700;font-size:15px;text-align:center;min-height:20px;margin:0}
+.done{display:none;text-align:center;padding:40px 10px}
+.done .big{font-size:56px}
+body.sent form{display:none}
+body.sent .done{display:block}
+</style>
+</head>
+<body>
+<main>
+<div class="logo">zaaki</div>
+<form id="f" novalidate>
+<h1>Help me build Zaaki</h1>
+<p class="lead">Five minutes, no right or wrong answers. Honest is better than nice. When you're done, press Send and your answers open in WhatsApp, ready to send to me.</p>
+<p class="lead">Thank you! Raphael</p>
+
+<div class="q"><label class="t" for="name">Your first name</label><p class="hint">So I know who it's from.</p><input type="text" id="name" name="name" autocomplete="given-name"></div>
+
+<p class="part">Before you open the app</p>
+
+<div class="q"><label class="t">1. How do you usually find new recipes?</label><p class="hint">Pick all that apply.</p>
+<div class="chips" data-name="find" data-multi>
+<label><input type="checkbox" value="TikTok"><span>TikTok</span></label><label><input type="checkbox" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" value="YouTube"><span>YouTube</span></label><label><input type="checkbox" value="Websites and blogs"><span>Websites and blogs</span></label><label><input type="checkbox" value="Cookbooks"><span>Cookbooks</span></label><label><input type="checkbox" value="Family and friends"><span>Family and friends</span></label><label><input type="checkbox" value="AI chat"><span>AI chat</span></label><label><input type="checkbox" value="I rarely look"><span>I rarely look</span></label>
+</div></div>
+
+<div class="q"><label class="t">2. Where do you keep recipes you want to cook again?</label><p class="hint">Pick all that apply.</p>
+<div class="chips" data-name="keep" data-multi>
+<label><input type="checkbox" value="Screenshots"><span>Screenshots</span></label><label><input type="checkbox" value="Saved posts"><span>Saved posts</span></label><label><input type="checkbox" value="Browser bookmarks"><span>Browser bookmarks</span></label><label><input type="checkbox" value="Notes app"><span>Notes app</span></label><label><input type="checkbox" value="Notebook or paper"><span>Notebook or paper</span></label><label><input type="checkbox" value="A recipe app"><span>A recipe app</span></label><label><input type="checkbox" value="In my head"><span>In my head</span></label><label><input type="checkbox" value="I don't keep them"><span>I don't keep them</span></label>
+</div></div>
+
+<div class="q"><label class="t" for="lost">3. Tell me about the last time you lost a recipe or couldn't find the quantities. What happened?</label><p class="hint">Skip it if it never happens to you.</p><textarea id="lost" name="lost"></textarea></div>
+
+<div class="q"><label class="t" for="annoy">4. What annoys you most about recipes online?</label><textarea id="annoy" name="annoy"></textarea></div>
+
+<a class="open" id="openApp" href="./" target="_blank" rel="noopener">🍲 Now try Zaaki (opens in a new tab)</a>
+<p class="note">Start with "Cook maqluba with Teta Huda", sound on. Then come back here.</p>
+
+<p class="part">After you try it</p>
+
+<div class="q" data-req="use"><label class="t">5. Would you use Zaaki?</label>
+<div class="chips" data-name="use">
+<label><input type="radio" name="use" value="Yes"><span>Yes</span></label><label><input type="radio" name="use" value="Maybe"><span>Maybe</span></label><label><input type="radio" name="use" value="No"><span>No</span></label>
+</div>
+<div class="sub" id="oftenBox" hidden><p class="t2">How often?</p>
+<div class="chips" data-name="often">
+<label><input type="radio" name="often" value="Every week"><span>Every week</span></label><label><input type="radio" name="often" value="Every month"><span>Every month</span></label><label><input type="radio" name="often" value="Now and then"><span>Now and then</span></label>
+</div></div></div>
+
+<div class="q"><label class="t" for="liked">6. What did you like most?</label><textarea id="liked" name="liked"></textarea>
+<div class="sub"><label class="t2" for="confused">And what confused you?</label><textarea id="confused" name="confused"></textarea></div></div>
+
+<div class="q" data-req="share"><label class="t">7. Would you share one of your own or your family's recipes on Zaaki?</label>
+<div class="chips" data-name="share">
+<label><input type="radio" name="share" value="Yes"><span>Yes</span></label><label><input type="radio" name="share" value="Maybe"><span>Maybe</span></label><label><input type="radio" name="share" value="No"><span>No</span></label>
+</div></div>
+
+<div class="q"><label class="t">8. Did you make it to the end of the maqluba?</label>
+<div class="chips" data-name="end">
+<label><input type="radio" name="end" value="Yes"><span>Yes</span></label><label><input type="radio" name="end" value="Part of the way"><span>Part of the way</span></label><label><input type="radio" name="end" value="I didn't try it"><span>I didn't try it</span></label>
+</div></div>
+
+<div class="q cook"><label class="check"><input type="checkbox" id="loi"> <span>I'm a home cook and I'd like to share my recipes on Zaaki when it launches.</span></label><p class="hint" style="margin:10px 0 0">Not a contract. You can change your mind anytime.</p>
+<label class="check" style="margin-top:12px"><input type="checkbox" id="pilot"> <span>I'd be up for recording one of my recipes for Zaaki.</span></label></div>
+
+<p class="err" id="err" role="alert"></p>
+<button class="send" type="submit">Send to Raphael on WhatsApp</button>
+<button class="ghost" type="button" id="copy">Copy my answers instead</button>
+<p class="note">Your answers only go to Raphael. Nothing is saved on this page.</p>
+</form>
+
+<div class="done"><div class="big">💗</div><h1>Thank you!</h1><p class="lead">If WhatsApp didn't open, go back and press "Copy my answers instead", then paste them to Raphael.</p><button class="ghost" type="button" id="back" style="margin-top:18px">Go back to my answers</button></div>
+</main>
+<script>
+// Raphael's WhatsApp number with country code, digits only (e.g. 4915112345678). Leave empty to let people choose the contact.
+const WHATSAPP = '';
+
+const f=document.getElementById('f'), err=document.getElementById('err');
+const val=n=>{const box=document.querySelector(`.chips[data-name="${n}"]`);return [...box.querySelectorAll('input:checked')].map(i=>i.value).join(', ')};
+const txt=id=>document.getElementById(id).value.trim();
+document.querySelectorAll('input[name=use]').forEach(r=>r.addEventListener('change',()=>{
+  const show=val('use')==='Yes'||val('use')==='Maybe';document.getElementById('oftenBox').hidden=!show;
+  if(!show)document.querySelectorAll('input[name=often]').forEach(i=>i.checked=false);clear()}));
+document.querySelectorAll('input[name=share]').forEach(r=>r.addEventListener('change',clear));
+function clear(){document.querySelectorAll('.q.miss').forEach(q=>{if(val(q.dataset.req))q.classList.remove('miss')});if(!document.querySelector('.q.miss'))err.textContent=''}
+// when this page is opened outside the app folder, still point to the app
+if(location.protocol==='file:')document.getElementById('openApp').href='index.html';
+
+function build(){
+  const L=['Zaaki interview'+(txt('name')?' from '+txt('name'):''),''];
+  const add=(q,a)=>{L.push(q);L.push(a||'(no answer)');L.push('')};
+  add('1. Where I find recipes:',val('find'));
+  add('2. Where I keep them:',val('keep'));
+  add('3. Last time I lost a recipe:',txt('lost'));
+  add('4. What annoys me most:',txt('annoy'));
+  add('5. Would I use Zaaki:',val('use')+(val('often')?' ('+val('often')+')':''));
+  add('6. Liked most:',txt('liked'));
+  add('   Confused me:',txt('confused'));
+  add('7. Would I share a family recipe:',val('share'));
+  add('8. Got to the end of the maqluba:',val('end'));
+  if(document.getElementById('loi').checked)L.push("✅ I'm a home cook and I'd like to share my recipes on Zaaki when it launches.");
+  if(document.getElementById('pilot').checked)L.push("✅ I'd be up for recording one of my recipes for Zaaki.");
+  return L.join('\n').trim();
+}
+function check(){
+  const missing=['use','share'].filter(n=>!val(n));
+  document.querySelectorAll('.q[data-req]').forEach(q=>q.classList.toggle('miss',missing.includes(q.dataset.req)));
+  if(missing.length){err.textContent='Please answer questions 5 and 7. They are the most important ones.';document.querySelector('.q.miss').scrollIntoView({behavior:'smooth',block:'center'});return false}
+  return true;
+}
+f.addEventListener('submit',e=>{e.preventDefault();if(!check())return;
+  const url='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(build());
+  window.open(url,'_blank')||(location.href=url);document.body.classList.add('sent');window.scrollTo(0,0)});
+document.getElementById('copy').addEventListener('click',async()=>{if(!check())return;const t=build();
+  try{await navigator.clipboard.writeText(t);err.textContent='Copied! Now paste it in a message to Raphael.'}
+  catch(_){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');err.textContent='Copied! Now paste it in a message to Raphael.'}catch(__){err.textContent='Could not copy. Please take a screenshot of your answers instead.'}a.remove()}});
+document.getElementById('back').addEventListener('click',()=>document.body.classList.remove('sent'));
+</script>
+</body>
+</html>
