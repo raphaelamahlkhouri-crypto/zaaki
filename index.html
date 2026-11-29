@@ -946,7 +946,7 @@ var PS=1;
     const ph=document.getElementById('phone');if(!ph)return;
     PS=on?Math.min(1,(innerHeight-24)/844,(innerWidth-24)/390):1;ph.style.setProperty('--ps',PS)}
   function wrap(){if(document.getElementById('phone'))return;const ph=document.createElement('div');ph.id='phone';
-    document.body.insertBefore(ph,document.getElementById('app'));['app','fbTab','langTab','scrim','sheet','toast'].forEach(id=>{const e=document.getElementById(id);if(e)ph.appendChild(e)});fit()}
+    document.body.insertBefore(ph,document.getElementById('app'));['app','fbTab','langTab','scrim','sheet','toast'].forEach(id=>{const e=document.getElementById(id);if(e)ph.appendChild(e)});fit();if(typeof measure==='function'&&typeof render==='function'){try{measure();render()}catch(e){}}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wrap);else wrap();
   addEventListener('resize',()=>{fit();if(typeof measure==='function'&&typeof render==='function'){try{measure();render()}catch(e){}}});
 })();
